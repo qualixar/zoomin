@@ -2,7 +2,3 @@ out/
 node_modules/
 .DS_Store
 __pycache__/
-*.html
-!page/shell.html
-!docs/index.html
-!docs/live/*.html
