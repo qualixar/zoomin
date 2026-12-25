@@ -1,0 +1,7 @@
+name: Something you want to see inside
+description: Ask for an example or a feature
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: "What should it show, and who is it for?" }
+    validations: { required: true }

@@ -1,0 +1,41 @@
+{
+  "name": "zoomin",
+  "version": "1.0.0",
+  "description": "See how anything works, from the inside. Name a body part, a machine, something in nature or space, and get a 3D page you can turn, run, take apart and zoom into. The model is measured before it is drawn.",
+  "author": {
+    "name": "Qualixar",
+    "url": "https://qualixar.com"
+  },
+  "homepage": "https://github.com/qualixar/zoomin",
+  "repository": "https://github.com/qualixar/zoomin",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "3d",
+    "explainer",
+    "education",
+    "visualization",
+    "anatomy",
+    "threejs",
+    "blender",
+    "how-it-works"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "zoomin",
+    "shortDescription": "See how anything works, from the inside.",
+    "longDescription": "See how anything works, from the inside. Name a body part, a machine, something in nature or space, and get a 3D page you can turn, run, take apart and zoom into. The model is measured before it is drawn.",
+    "developerName": "Qualixar",
+    "category": "Education",
+    "capabilities": [],
+    "websiteURL": "https://github.com/qualixar/zoomin",
+    "defaultPrompt": [
+      "Show me how my stomach works.",
+      "Show me how a car gearbox works.",
+      "Why does the Moon have phases?"
+    ],
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png",
+    "brandColor": "#FF5A1F"
+  }
+}

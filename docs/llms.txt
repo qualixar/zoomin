@@ -1,0 +1,22 @@
+# zoomin
+
+> Type one line and go inside a stomach, a gearbox, a black hole or a door lock. zoomin is a free, open skill for Claude Code, Codex, Antigravity and Gemini CLI that builds working 3D models you can turn, run and take apart.
+
+Install: `npx skills add qualixar/zoomin -g -a claude-code -y` (or `-a codex`, `-a antigravity`, `-a gemini-cli`). Then `/zoomin how my stomach works`; in Codex `$zoomin`. Second command: `/howitworks`.
+
+## Live models
+
+- [How your stomach works](https://qualixar.github.io/zoomin/live/stomach.html): From the whole upper body to the acid pumps in one gland, 60 times larger.
+- [How a five-speed gearbox shifts](https://qualixar.github.io/zoomin/live/gearbox.html): Move the stick yourself. The right gears lock and the output speed follows.
+- [Inside a four-cylinder petrol engine](https://qualixar.github.io/zoomin/live/engine.html): 150 parts. Air and petrol in, fire, exhaust out, all in step.
+- [Why a black hole wears a halo](https://qualixar.github.io/zoomin/live/black-hole.html): Light bent by gravity, worked out live. Switch the bending off and the halo goes.
+- [How a heart valve stops blood leaking back](https://qualixar.github.io/zoomin/live/heart-valve.html): The mitral valve opening, filling and snapping shut.
+- [Why the Moon has phases](https://qualixar.github.io/zoomin/live/moon.html): Watch it from space and from your own window at the same time.
+- [How a door lock knows your key](https://qualixar.github.io/zoomin/live/door-lock.html): Try the right key, then the wrong one, and see which pin stops you.
+- [How a zip joins two rows of teeth](https://qualixar.github.io/zoomin/live/zip-fastener.html): The wedge and the squeeze inside the slider, cut open.
+- [How food moves when you swallow](https://qualixar.github.io/zoomin/live/swallow.html): A wave of muscle, squeezing behind and relaxing in front.
+- [How a projector holds each frame still](https://qualixar.github.io/zoomin/live/film-projector.html): A steady turn becomes stop and go: the Geneva drive.
+
+## Source
+
+- [GitHub](https://github.com/qualixar/zoomin)

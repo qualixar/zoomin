@@ -1,0 +1,18 @@
+{
+  "name": "zoomin",
+  "owner": {
+    "name": "Qualixar",
+    "url": "https://qualixar.com"
+  },
+  "metadata": {
+    "description": "zoomin and howitworks: see how anything works, from the inside."
+  },
+  "plugins": [
+    {
+      "name": "zoomin",
+      "source": "./",
+      "description": "See how anything works, from the inside. Name a body part, a machine, something in nature or space, and get a 3D page you can turn, run, take apart and zoom into. The model is measured before it is drawn.",
+      "category": "education"
+    }
+  ]
+}

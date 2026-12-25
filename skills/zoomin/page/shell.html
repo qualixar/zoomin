@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{TITLE}}</title><meta name="description" content="{{QUESTION}}"><style>{{CSS}}</style></head>
+<body class="{{MOOD}}"><main id="app"><section id="stage"><canvas id="view" tabindex="0" aria-label="{{TITLE}}, a 3D model you can turn"></canvas><header><h1>{{TITLE}}</h1><p>{{QUESTION}}</p></header><div id="tags" aria-hidden="true"></div><figure id="inset" hidden><figcaption></figcaption></figure><div id="hover" hidden></div>
+<nav id="views" aria-label="How it is drawn"></nav></section>
+<aside id="panel"><div id="step" aria-live="polite"></div><div id="numbers"></div><div id="controls"></div><details id="partlist"><summary>Parts</summary><ul></ul></details><details id="sources"><summary>Sources and simplifications</summary><div></div></details></aside>
+<footer id="bar"><button id="play" aria-label="Play or pause"></button><div id="track"><input id="input" type="range" step="any"><div id="ticks"></div></div><output id="value"></output></footer></main><noscript>This page needs JavaScript to draw the model.</noscript><p id="fail" hidden></p>
+<script type="importmap">{{MAP}}</script><script type="module">import { start } from 'page/app.mjs'; import machine from 'machine'; start(machine);</script></body></html>

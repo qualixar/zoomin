@@ -1,0 +1,23 @@
+{
+  "name": "zoomin",
+  "description": "See how anything works, from the inside. Name a body part, a machine, something in nature or space, and get a 3D page you can turn, run, take apart and zoom into. The model is measured before it is drawn.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Qualixar",
+    "url": "https://qualixar.com"
+  },
+  "homepage": "https://github.com/qualixar/zoomin",
+  "repository": "https://github.com/qualixar/zoomin",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "3d",
+    "explainer",
+    "education",
+    "visualization",
+    "anatomy",
+    "threejs",
+    "blender",
+    "how-it-works"
+  ]
+}
