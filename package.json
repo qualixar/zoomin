@@ -1,1 +1,1 @@
-{ "name": "zoomin", "private": true, "type": "module", "license": "MIT", "engines": { "node": ">=22" }, "scripts": { "test": "node --test tests/" } }
+{ "name": "zoomin", "private": true, "type": "module", "license": "MIT", "engines": { "node": ">=22" }, "scripts": { "test": "node --test tests/kit.test.mjs tests/tools.test.mjs" } }

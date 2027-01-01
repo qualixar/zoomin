@@ -2,3 +2,5 @@ out/
 node_modules/
 .DS_Store
 __pycache__/
+.blood/
+skills/zoomin/bloodshot/zoomin_bloodshot

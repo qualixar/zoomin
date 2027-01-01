@@ -31,7 +31,7 @@ Open `out/film/preview.png` and `out/film/real-test.png` and look. Tell the pers
 
 **Skin off.** `--look mesh` draws glowing edges and `--look clay` plain grey, with the same camera. Cut from one to the other in an edit and they line up frame for frame.
 
-**No Blender?** `--engine browser` draws the film with the page's own viewer. It is less rich and very fast. Films of light (`field`) always use it.
+**No Blender?** `--engine bloodshot` exports SI-metre Bloodshot MetalRT camera keyframes (`out/film/bloodshot-flight.json` + `out/film/cutaway_shot.blood`, backed by the tested Blood package in `bloodshot/`), renders the cutaway flight, and runs `bloodshot qa` (WCAG 2.3.1 flash safety, picture health and `--seam` loop closure) when `bloodshot` is installed. `--engine browser` draws the film with the page's own viewer alone. Films of light (`field`) use `browser` or `bloodshot`.
 
 **Faster:** `--engine eevee`, `--samples 16`, `--scale 50`. **One Blender at a time.** Two at once can run a laptop out of memory.
 

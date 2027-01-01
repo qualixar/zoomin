@@ -1,0 +1,20 @@
+namespace zoomin_bloodshot
+
+pub fn default_cutaway_spec(format: str) -> str {
+    let flight = if format == "wide60" {
+        CutawayFlight.wide_60(12)
+    } else {
+        CutawayFlight.tall_24(12)
+    }
+    let open = CameraKey { frame: 0, eye_mm_x: 220, eye_mm_y: -300, eye_mm_z: 160, lens_mm: 45 }
+    let close = CameraKey { frame: flight.frames, eye_mm_x: 220, eye_mm_y: -300, eye_mm_z: 160, lens_mm: 45 }
+    emit_flight_json(flight, open, loop_closes(open, close, 1))
+}
+
+pub fn main() needs { std.sys.Env, std.sys.Stdio } fails { std.sys.IoError } {
+    let args = std.os.args()
+    let fmt = if args.len() > 0 { args[0].clone() } else { "tall24" }
+    let line = default_cutaway_spec(fmt)
+    line.push("\n")
+    std.sys.Stdio.write_out(line)?
+}

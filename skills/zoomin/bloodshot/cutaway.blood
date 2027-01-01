@@ -1,0 +1,72 @@
+namespace zoomin_bloodshot
+
+// Deterministic cutaway camera-flight planner in Blood for zoomin (`--engine bloodshot`).
+// Converts millimetre cutaway rigs (`24 mm` sensor height) into SI micro-metre integer steps
+// and verifies seamless loop-seam closure before rendering or running `bloodshot qa --seam`.
+
+@derive(Copy)
+pub struct CameraKey {
+    pub frame: u64
+    pub eye_mm_x: i64
+    pub eye_mm_y: i64
+    pub eye_mm_z: i64
+    pub lens_mm: u64
+}
+
+@derive(Copy)
+pub struct CutawayFlight {
+    pub width: u64
+    pub height: u64
+    pub fps: u64
+    pub frames: u64
+    pub sensor_um: u64
+}
+
+pub fn CutawayFlight.tall_24(seconds: u64) -> CutawayFlight {
+    let dur = if seconds == 0 { 12 } else { seconds }
+    CutawayFlight { width: 1080, height: 1920, fps: 24, frames: dur * 24, sensor_um: 24000 }
+}
+
+pub fn CutawayFlight.wide_60(seconds: u64) -> CutawayFlight {
+    let dur = if seconds == 0 { 12 } else { seconds }
+    CutawayFlight { width: 1920, height: 1080, fps: 60, frames: dur * 60, sensor_um: 24000 }
+}
+
+/// Convert a focal length in mm into micro-metres for SI metre camera rigs (1 m = 1_000_000 um).
+pub fn lens_mm_to_um(lens_mm: u64) -> u64 {
+    let clamped = if lens_mm < 12 { 12 } else if lens_mm > 200 { 200 } else { lens_mm }
+    clamped * 1000
+}
+
+fn abs_diff(a: i64, b: i64) -> u64 {
+    if a >= b { (a - b).to_u64() } else { (b - a).to_u64() }
+}
+
+/// Verify that the final camera key closes cleanly onto the opening camera key within `tol_mm`.
+pub fn loop_closes(first: CameraKey, last: CameraKey, tol_mm: u64) -> bool {
+    let dx = abs_diff(first.eye_mm_x, last.eye_mm_x)
+    let dy = abs_diff(first.eye_mm_y, last.eye_mm_y)
+    let dz = abs_diff(first.eye_mm_z, last.eye_mm_z)
+    dx <= tol_mm && dy <= tol_mm && dz <= tol_mm && first.lens_mm == last.lens_mm
+}
+
+pub fn emit_flight_json(flight: CutawayFlight, start_key: CameraKey, closes: bool) -> str {
+    let out = "{\"engine\":\"bloodshot\",\"width\":\""
+    out.clear()
+    out.push("{\"engine\":\"bloodshot\",\"width\":")
+    std.text.push_u64(mut out, flight.width)
+    out.push(",\"height\":")
+    std.text.push_u64(mut out, flight.height)
+    out.push(",\"fps\":")
+    std.text.push_u64(mut out, flight.fps)
+    out.push(",\"frames\":")
+    std.text.push_u64(mut out, flight.frames)
+    out.push(",\"sensor_um\":")
+    std.text.push_u64(mut out, flight.sensor_um)
+    out.push(",\"focal_um\":")
+    std.text.push_u64(mut out, lens_mm_to_um(start_key.lens_mm))
+    out.push(",\"loop_closed\":")
+    out.push(if closes { "true" } else { "false" })
+    out.push("}")
+    out
+}

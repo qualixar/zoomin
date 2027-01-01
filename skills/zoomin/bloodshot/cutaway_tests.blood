@@ -1,0 +1,31 @@
+namespace zoomin_bloodshot
+
+test "lens_mm_converts_and_clamps_to_si_micrometres" {
+    assert lens_mm_to_um(45) == 45000
+    assert lens_mm_to_um(5) == 12000
+    assert lens_mm_to_um(400) == 200000
+}
+
+test "loop_closes_detects_camera_seam_jumps" {
+    let a = CameraKey { frame: 0, eye_mm_x: 220, eye_mm_y: -300, eye_mm_z: 160, lens_mm: 45 }
+    let b = CameraKey { frame: 288, eye_mm_x: 220, eye_mm_y: -300, eye_mm_z: 160, lens_mm: 45 }
+    let jumped = CameraKey { frame: 288, eye_mm_x: 245, eye_mm_y: -300, eye_mm_z: 160, lens_mm: 45 }
+    assert loop_closes(a, b, 1)
+    assert !loop_closes(a, jumped, 1)
+}
+
+test "tall_and_wide_flights_compute_exact_frame_counts" {
+    let tall = CutawayFlight.tall_24(10)
+    let wide = CutawayFlight.wide_60(8)
+    assert tall.frames == 240
+    assert wide.frames == 480
+}
+
+test "default_cutaway_spec_reports_closed_loop_and_focal_length" {
+    let tall = default_cutaway_spec("tall24")
+    let wide = default_cutaway_spec("wide60")
+    assert tall.contains("\"width\":1080")
+    assert tall.contains("\"focal_um\":45000")
+    assert tall.contains("\"loop_closed\":true")
+    assert wide.contains("\"width\":1920")
+}

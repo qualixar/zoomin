@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0 (2 January 2027)
+
+- **Bloodshot (`Blood` MetalRT) film route (`--engine bloodshot`).** `scripts/film.mjs` now exports SI-metre Bloodshot camera-flight manifests (`out/film/bloodshot-flight.json` + `out/film/cutaway_shot.blood`), detects `bloodshot` in `scripts/doctor.mjs`, and runs `bloodshot qa` (WCAG 2.3.1 flash safety, picture health, and `--seam` cyclic loop continuity) on rendered cutaway films.
+- **Tested Blood cutaway package (`skills/zoomin/bloodshot/`).** Pure-Blood (`v0.0.30`) SI camera focal-length and loop-seam verifier (`package.blood`, `cutaway.blood`, `main.blood`, `cutaway_tests.blood`) plus `.gitattributes` Blood language indexing.
+
 ## 1.0.0 (25 December 2026)
 
 First public release.

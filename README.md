@@ -4,7 +4,7 @@
 
 <h1 align="center">zoomin</h1>
 
-<p align="center"><b>See how anything works, from the inside. Type one line in Claude Code, Codex or Antigravity and get a working 3D model you can turn, run, take apart and zoom into.</b><br>human body · organs and cells · engines and gearboxes · locks and everyday objects · space and planets · light and waves · interactive 3D explainers · cutaways · exploded views · Blender films · line drawings for teaching</p>
+<p align="center"><b>See how anything works, from the inside. Type one line in Claude Code, Codex or Antigravity and get a working 3D model you can turn, run, take apart and zoom into — plus unbroken camera-flight films in Blender or Bloodshot (Blood MetalRT).</b><br>human body · organs and cells · engines and gearboxes · locks and everyday objects · space and planets · light and waves · interactive 3D explainers · cutaways · exploded views · Blender &amp; Bloodshot MetalRT films · line drawings for teaching</p>
 
 <p align="center">
   <a href="https://github.com/qualixar/zoomin/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/qualixar/zoomin?style=flat&color=FF5A1F"></a>
